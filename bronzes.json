@@ -1,0 +1,15 @@
+[
+  {"id":"lattice","point":"2.2","start":25.12,"end":28.94,"corner":"tl","title":"Jade in a bronze lattice","role":"The bronze frame holds an oval slab of jade.","zh":"龟背形网格状青铜器","meaning":"交错的铜网包着一块椭圆形的玉。","reel":[16.5,19]},
+  {"id":"casting","point":"9.0","start":37.04,"end":40.18,"corner":"tr","title":"Bronze castings","role":"Cast in parts, a tree could rise in tiers.","zh":"青铜铸件","meaning":"工匠可以分段铸造，再接成整株神树。","reel":[23.55,26.72]},
+  {"id":"eye","point":"4.1","start":49.06,"end":52.93,"corner":"tr","title":"Bronze bird head and eye plaque","role":"Here they mark the entrance to the rites.","zh":"青铜鸟首与眼形器","meaning":"片中用这两件器物标出祭场入口。"},
+  {"id":"zun","point":"5.1","start":56.36,"end":60.84,"corner":"ll","title":"Bronze zun","role":"Here it receives an offering of shells.","zh":"青铜尊","meaning":"片中用这件礼器盛接献上的海贝。","reel":[35.72,39.35]},
+  {"id":"lei","point":"5.3","start":61.33,"end":63.44,"corner":"tr","title":"Bronze lei","role":"Here it holds wine for the ceremony.","zh":"青铜罍","meaning":"片中用这件有盖的容器贮藏祭酒。"},
+  {"id":"bearer","point":"5.2","start":66.05,"end":69.89,"corner":"tl","title":"Kneeling bronze figure","role":"It holds up a vessel of cowrie shells.","zh":"青铜顶尊跪坐人像","meaning":"铜人以头顶尊，尊中盛有海贝。"},
+  {"id":"gold","point":"6.1","start":70.08,"end":74.88,"corner":"tr","title":"Bronze heads in gold masks","role":"Here they stand watch inside the hall.","zh":"戴金面罩青铜人头像","meaning":"片中将铜首装在木身上，列于殿内守望。"},
+  {"id":"standing","point":"6.2","start":79.1,"end":85.72,"corner":"tl","title":"Standing bronze figure","role":"Could it have offered an ivory tusk?","zh":"青铜大立人","meaning":"它曾双手捧起象牙，向神灵献礼吗？","reel":[53.04,56.46]},
+  {"id":"dragon","point":"7.0","start":86.08,"end":88.72,"corner":"tr","title":"Dragon of the bronze tree","role":"Could it have linked earth and sky?","zh":"神树铜龙","meaning":"倒悬的铜龙，曾被视为天地间的使者吗？"},
+  {"id":"tree","point":"7.1","start":88.81,"end":92.98,"corner":"tr","title":"Bronze sacred tree","role":"Here the tree draws worshippers together.","zh":"一号青铜神树","meaning":"片中全城的人在树下会聚，向神树行礼。"},
+  {"id":"bird","point":"7.2","start":93.42,"end":95.98,"corner":"tl","title":"Birds of the bronze tree","role":"Did the nine birds carry the sun?","zh":"神树铜鸟","meaning":"它们会是负日飞行的神鸟吗？","reel":[56.53,59.46]},
+  {"id":"mask","point":"6.3","start":96.12,"end":101.83,"corner":"ll","title":"Bronze mask with protruding eyes","role":"Here it guards the sanctuary.","zh":"青铜纵目面具","meaning":"片中面具高悬梁上，守望神殿。","reel":[48.12,52.84]},
+  {"id":"wheel","point":"8.0","start":102.08,"end":106.13,"corner":"tl","title":"Bronze sun wheel","role":"A possible emblem of sun worship.","zh":"青铜太阳形器","meaning":"它可能是祭日仪式中的太阳象征。","reel":[61.55,64.95]}
+]

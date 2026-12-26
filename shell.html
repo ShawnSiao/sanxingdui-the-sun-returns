@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title data-en="SANXINGDUI · The Sun Returns">三星堆 · 太阳归城</title>
+<style>@css</style>
+</head>
+<body data-mode="home" data-loading>
+<svg style="display:none"><defs>
+<symbol id="sun" viewBox="0 0 64 64">
+<circle cx="32" cy="32" r="28" stroke-width="3"/><circle cx="32" cy="32" r="9" stroke-width="2.8"/>
+<path stroke-width="3" d="M32 4v19M5 23l18.5 6M15.5 54.5L27 39M48.5 54.5L37 39M59 23l-18.5 6"/>
+<circle cx="32" cy="32" r="2.6" fill="currentColor"/>
+</symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" fill="currentColor"/></symbol>
+<symbol id="pause" viewBox="0 0 24 24"><path d="M7 4V20M17 4V20" stroke-width="4"/></symbol>
+<symbol id="mute" viewBox="0 0 24 24"><path d="M3 9V15H7L13 20V4L7 9Z M17 9l5 6m0-6-5 6"/></symbol>
+<symbol id="vol" viewBox="0 0 24 24"><path d="M3 9V15H7L13 20V4L7 9Z M16 9q3 3 0 6M19 6q6 6 0 12"/></symbol>
+<symbol id="wide" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6M4 14v6h6m4 0h6v-6"/></symbol>
+<symbol id="down" viewBox="0 0 24 24"><path d="M12 2v14l-5-5m5 5 5-5M4 16v5H20v-5"/></symbol>
+<symbol id="compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m7 17 3-7 7-3-3 7Z"/><circle cx="12" cy="12" r=".8" fill="currentColor"/></symbol>
+<symbol id="x" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
+<symbol id="wing" viewBox="0 0 24 24"><path d="M2 19c4-2 5-7 8-10 3-3 8-3 12-5-1 4-4 7-9 8l5 .2c-2 3-5 4-9 4.2L5 20M5 17l7-6"/></symbol>
+</defs></svg>
+<main>
+<canvas id="scene" aria-label="古蜀城邑三维实景推演"></canvas>
+<div id="shade"></div>
+<header>
+<button id="home" aria-label="返回首页"><svg><use href="#sun"/></svg><span data-en="SANXINGDUI">三星堆</span></button>
+<div class="row">
+<button id="explore"><svg><use href="#compass"/></svg><span data-en="Explore">漫游古城</span></button>
+<button id="film"><svg><use href="#play"/></svg><span data-en="Film">看影片</span></button>
+<button id="export"><svg><use href="#down"/></svg><span data-en="Export">导出影片</span></button>
+<button id="language" lang="en">EN</button>
+</div></header>
+<section id="title">
+<div class="legend" data-en="An imagined day in ancient Shu">古蜀想象复原</div>
+<h1 data-en="The Sun Returns">太阳归城</h1>
+<button id="playFilm"><i><svg><use href="#play"/></svg></i><span data-en="Watch film">播放影片</span><small>02 ∶ 08</small></button>
+</section>
+<section id="tour">
+<button id="fly" aria-pressed="false"><svg><use href="#wing"/></svg><span id="flyLabel"></span></button>
+<div id="skyPanel">
+ <label><span data-en="Dawn">晨雾</span><input id="skyTime" type="range" min="0" max="125.3" step=".01" aria-label="空中视角光线"><span data-en="Night">入夜</span></label>
+ <button id="skyFire" aria-pressed="false"></button>
+</div>
+<div id="skyHelp">
+ <div id="flightHint">
+  <span class="mouseHint" data-en="Drag to look · WASD or arrows to fly · Q / E or scroll to change height">拖动环视　WASD 或方向键飞行　Q / E 或滚轮升降</span>
+  <span class="touchHint" data-en="Drag to look · Two fingers to move · Pinch to change height">单指环视　双指移动　捏合升降</span>
+ </div>
+ <button id="flightHelp" aria-controls="flightHint" aria-label="飞行操作" aria-expanded="true">?</button>
+</div>
+<div id="pins"></div>
+<div id="experiment" hidden>
+ <label id="sunStudy" hidden><span data-en="Dawn">晨雾</span><input id="sunTime" type="range" min="0" max="100" step=".25" aria-label="古城从破晓到入夜"><span data-en="Firelight">灯火</span></label>
+ <label id="metalStudy" hidden><span data-en="New bronze">初铸</span><input id="metalTime" type="range" min="0" max="115" step="1" value="59" aria-label="青铜表面色泽推演"><span data-en="Patina">锈色</span></label>
+ <div id="gesture" role="group" aria-label="大立人手势推演" hidden>
+  <button aria-pressed="true" id="holds" data-en="Ivory tusk">持象牙</button>
+  <button aria-pressed="false" id="empty" data-en="Empty hands">空手</button>
+ </div>
+</div>
+<div id="place"><small id="num"></small><h2 id="label"></h2>
+<button id="noteToggle" aria-expanded="false">考古与想象 ＋</button><button hidden id="reenact"></button></div>
+<aside hidden id="notes">
+<button id="closeNote" aria-label="收起"><svg><use href="#x"/></svg></button>
+<h3 id="noteTitle"></h3>
+<p id="objectRole" hidden></p>
+<h4 data-en="Archaeological evidence">考古所见</h4><p id="fact"></p>
+<a id="source" target="_blank" rel="noopener"></a>
+<h4 data-en="In the film">影片设想</h4><p id="story"></p><p id="evidence" hidden></p>
+</aside>
+<div id="angles"></div>
+<div id="guide" data-en="Drag to look around · Scroll to zoom">拖动环视　滚轮缩放</div>
+<nav aria-label="漫游地点"></nav>
+</section>
+<canvas id="objectTitle" role="img" width="1920" height="480" hidden></canvas>
+<div id="subtitle" hidden></div>
+<footer>
+<button id="toggle" aria-label="暂停"></button>
+<time id="now">00:00</time><input type="range" id="seek" min="0" max="128" step=".01" value="0" aria-label="影片进度"><time>02:08</time>
+<button id="cc" aria-pressed="true" aria-label="旁白字幕">CC</button>
+<button id="sound" aria-label="静音"><svg><use href="#vol"/></svg></button>
+<button id="full" aria-label="全屏"><svg><use href="#wide"/></svg></button>
+</footer>
+<div id="loading" role="status"><svg><use href="#sun"/></svg><span data-en="Building the ancient city">正在搭建古城</span></div>
+</main>
+<dialog id="dialog">
+<button id="dismiss" aria-label="关闭"><svg><use href="#x"/></svg></button>
+<h2 data-en="Export film">导出影片</h2>
+<p data-en="The Sun Returns · 02:08 · 24 fps">太阳归城　·　02:08　·　24 帧 / 秒</p>
+<form id="quality"><label><input type="radio" name="res" value="3840">4K</label><label><input type="radio" name="res" value="1920" checked>1080p</label>
+<label><input type="radio" name="res" value="1280">720p</label>
+<label class="burn-option"><input id="burn" type="checkbox" checked><span data-en="Include English subtitles">压入中文字幕</span></label>
+<label class="burn-option"><input id="annotate" type="checkbox" checked><span data-en="Show object names and uses">标注器物名称与用途</span></label></form>
+<progress max="1" value="0" hidden></progress>
+<p id="status" aria-live="polite">将整部影片与配乐保存到本机，导出时请保持页面打开。</p>
+<button class="save" id="save">开始导出</button>
+</dialog>
+<script>
+if(new URLSearchParams(location.search).get('lang')!=='zh'){
+  document.documentElement.lang='en'
+  const title=document.querySelector('title')
+  title.dataset.zh=title.textContent
+  title.textContent=title.dataset.en
+  const label=document.querySelector('#loading span')
+  label.dataset.zh=label.textContent
+  label.textContent=label.dataset.en
+}
+</script>
+<script id="shadows" type="application/json">@shadeData</script>
+<script id="maps" type="application/json">@textures</script>
+<script id="cues" type="application/json">@cues</script>
+<script id="fieldmusic" type="application/octet-stream">@fieldmusic</script>
+<script id="music" type="application/octet-stream">@music</script>
+<script>window.onerror=()=>{if(document.body.hasAttribute('data-loading'))document.querySelector('#loading span').textContent=document.documentElement.lang==='en'?'Unable to load the city. Enable graphics acceleration and use a recent version of Chrome or Edge.':'无法加载场景，请启用图形加速并用新版 Chrome 或 Edge 打开。'}</script>
+<script>@bundle</script>
+<!-- @credit -->
+</body></html>
