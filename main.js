@@ -493,7 +493,7 @@ save.onclick=async()=>{
 }
 // Shared links open a study in the same scene as the film.
 const studies=new Map([
-  ['hands',[6,2]],['mask',[6,3]],['birds',[7,2]],['fire',[0,2]]
+  ['hands',[6,2]],['mask',[6,3]],['birds',[7,2]],['fire',[8,3]]
 ])
 const sharedView=studies.get(new URLSearchParams(location.search).get('view'))
 if(sharedView){
