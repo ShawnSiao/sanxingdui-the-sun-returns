@@ -1,4 +1,4 @@
-"""Finish the offline export and cut the 90 s exhibition reel at 24 fps."""
+"""Finish the offline film, 90 s exhibition reel and 8 s teaser at 24 fps."""
 from pathlib import Path
 import argparse
 import subprocess
@@ -6,7 +6,7 @@ import re
 import json
 
 parser = argparse.ArgumentParser()
-parser.add_argument("cut", choices=("film","reel"))
+parser.add_argument("cut", choices=("film","reel","teaser"))
 parser.add_argument("media", type=Path)
 parser.add_argument("dest", type=Path)
 args = parser.parse_args()
@@ -53,7 +53,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
         message=r'\N'.join(words)
         # Leave the casting and gesture controls clear of the text.
         sec=float(start[3:5])*60+float(start[6:].replace(',','.'))
-        pos=r'{\an8\pos(960,64)}' if 35<=sec<39 else r'{\an2\pos(960,842)}' if 50<=sec<56.5 else ''
+        pos=r'{\an8\pos(960,64)}' if 35<=sec<39 else r'{\an2\pos(960,797)}' if 50<=sec<56.5 else ''
         events.append(f'Dialogue: 0,{stamp(start)},{stamp(end)},Dialogue,,0,0,0,,{pos}{message}')
     def at(t):
         ticks=round(t*100)
@@ -75,6 +75,31 @@ if args.cut == "film":
     encode("Sanxingdui · The Sun Returns",master,"-i",media/"picture-4k.mp4","-i",media/"score.wav",
            "-map","0:v:0","-map","1:a:0","-metadata:s:a:0","language=eng","-c:v","copy","-c:a","aac","-b:a","320k")
     encode("Sanxingdui · The Sun Returns",hd,"-i",master,"-map","0:v:0","-map","0:a:0","-vf",scale,*video,"-c:a","copy")
+elif args.cut == "teaser":
+    # Half-open source frame ranges. Keep the matched cut intact: frames
+    # 2003 and 2004 (83.5 s) become frames 99 and 100, with no dissolve.
+    shots = [(38,63), (63,92), (1075,1103), (1986,2022), (2471,2508), (2885,2922)]
+    assert sum(b-a for a,b in shots) == 8*24
+    take = "+".join(f"between(n,{a},{b-1})" for a,b in shots)
+    # One continuous drum phrase. Eye, street, fist, empty hands, sun
+    # through the wheel and city lights land within half a frame of a beat.
+    # At 48 kHz there are exactly 2,000 samples per video frame.
+    start = round(46.16*48000) - 100*2000
+    graph = [
+        f"[0:v]select='{take}',settb=1/24,setpts=N,setsar=1[v]",
+        "[1:a]asplit[bed][ring]",
+        f"[bed]atrim=start_sample={start}:end_sample={start+8*48000},asetpts=PTS-STARTPTS[drums]",
+        # Bring back the bronze resonance from the original gesture.
+        # Its attack is 12,000 samples into this excerpt.
+        "[ring]atrim=start=83.25:end=84.5,asetpts=PTS-STARTPTS,highpass=f=210,"
+        "afade=in:d=0.2,afade=out:st=0.8:d=0.45,adelay=188000S:all=1[bronze]",
+        "[drums][bronze]amix=inputs=2:duration=first:weights='1 0.65':normalize=0,"
+        "afade=in:d=0.12,afade=out:st=7.52:d=0.48[a]"
+    ]
+    encode("Sanxingdui · The Sun Returns",out/"Sanxingdui-The-Sun-Returns-8s.mp4",
+           "-threads","3","-i",media/"clean-hd.mp4","-i",media/"field.wav",
+           "-filter_complex_threads","2","-filter_complex",";".join(graph),
+           "-map","[v]","-map","[a]","-r","24",*video,"-threads","4","-c:a","aac","-b:a","256k")
 else:
     reel_captions()
     clean=media/"clean-hd.mp4"

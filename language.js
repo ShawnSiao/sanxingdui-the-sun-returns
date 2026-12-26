@@ -6,6 +6,7 @@ const english={
   '古城从破晓到入夜':'City light from dawn to night',
   '青铜表面色泽推演':'Bronze surface, from fresh casting to patina',
   '大立人手势推演':'What might the standing figure have held?',
+  '观察握孔':'Inspect hands','查看全身':'Full figure',
   '收起':'Close field notes','漫游地点':'Explore the city','影片进度':'Film timeline',
   '旁白字幕':'Narration and object captions','暂停':'Pause','播放':'Play','静音':'Mute','打开声音':'Unmute','全屏':'Full screen','关闭':'Close',
   '晨雾':'Dawn','城南':'Southern quarter','暮色':'Dusk','入夜':'Night',

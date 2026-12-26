@@ -370,6 +370,13 @@ export function makePeople(M) {
     const phase=rand(1)*tau,bodyScale=priest?1.034:.94+.107*rand(2)
     if(!pour&&!paddler&&!founder&&!helper)skeleton.scale.set(bodyScale*(.936+.13*rand(4)),bodyScale,bodyScale)
     const rate=1.29+.49*rand(5),baseYaw=(rand(6)-.5)*.44
+    // Observers have no props. Choose their resting hand position, weight
+    // bearing side and timing once so a camera cut cannot change the pose.
+    const observer=role==='watch'
+    const stance=Math.floor(rand(13)*5),lead=rand(14)<.5?-1:1
+    const pause=76.1+rand(15)*6.28,hold=1.61+rand(16)*3.21
+    const gazeHeight=-.047-.156*rand(17)
+    const spread=.104+.037*rand(18),stagger=(.014+.054*rand(19))*lead
     const headsForPose=m.head.isLOD?m.head.children:[m.head]
     const interval=3.3+rand(8)*1.7
     const legs=plantedLegs()
@@ -388,6 +395,8 @@ export function makePeople(M) {
     }
     function pose(t){
       const breath=sin(t*rate+phase), turn=sin(t*.73+phase)
+      const regard=observer?T.MathUtils.smoothstep(t,pause,pause+.79)
+        -T.MathUtils.smoothstep(t,pause+hold,pause+hold+1.29):0
       const eyePhase=(t/interval+phase/tau+.17)%1
       const reflex=T.MathUtils.smoothstep(eyePhase,.31,.331)-T.MathUtils.smoothstep(eyePhase,.338,.366)
       const blink=priest?max(reflex,T.MathUtils.smoothstep(t,63.948,64.017)-T.MathUtils.smoothstep(t,64.056,64.144)):reflex
@@ -433,6 +442,11 @@ export function makePeople(M) {
       m.torso.rotation.set(tilt,walk?-.14*swing:.024*turn+.182*rest*bearing-.018*press,
         walk?.021*step:.009*breath-.016*press)
       m.torso.scale.y=1+.005*breath
+      if(observer){
+        m.torso.rotation.y+=lead*(.036*stance+.127*regard)
+        m.torso.rotation.z+=lead*(.018+.013*turn)
+        m.torso.rotation.x+=.018*(stance-2)-.027*regard
+      }
       const fromBody=(x,y,z)=>V(x,y*m.torso.scale.y,z).applyQuaternion(m.torso.quaternion).add(H)
       m.head.position.copy(fromBody(0,.558,.011))
       const lift=.5+.5*sin(t*.61+phase)
@@ -446,6 +460,11 @@ export function makePeople(M) {
       }
       if(founder)m.head.rotation.set(.936+.037*breath-.045*beat,.164+.09*turn,.04)
       if(helper)m.head.rotation.set(.29+.04*turn,-.18+.23*turn,-.011)
+      if(observer){
+        m.head.rotation.x+=.046*(stance-2)+gazeHeight*regard
+        m.head.rotation.y+=lead*(.053*stance+.32*regard)
+        m.head.rotation.z+=lead*(.026*turn-.024*regard)
+      }
       if(glance){
         const look=T.MathUtils.smoothstep(rest,.05,.94)
         m.head.rotation.y+=(bearing-m.head.rotation.y)*look
@@ -500,6 +519,7 @@ export function makePeople(M) {
         if(!knees){
           const foot=m['foot'+s]
           if(!walk)q.set(s*(founder?.167:.129),.062,s*(founder?.076:.015))
+          if(observer)q.set(s*spread,.062,s*stagger)
           if(paddler)q.set(s*.121,-.1608,.566)
           const hip=H.clone().add(V(s*.088,0,-.013*s*swing))
           foot.position.copy(solve(m['thigh'+s],m['leg'+s],hip,q,V(s*.035,0,1),.404,.392))
@@ -581,11 +601,27 @@ export function makePeople(M) {
         }else if(walk){
           target.set(s*.217,H.y+.008+.048*swing*swing,.052+.201*s*swing)
           hand.rotation.x=-.17-.34*s*swing
-        }else if(hue%2){
-          // Palms face each other, leaving room between the thumbs.
-          target.set(s*.053,1.019+.008*breath,.194)
-          hand.rotation.set(-1.94+.018*breath,0,-s*.072)
-          pole.set(s*.62,-.78,-.49)
+        }else if(observer){
+          // Keep both wrists in the torso frame. The low arm hangs
+          // beside the sash, the bent one rests in front of the robe.
+          const active=s===lead
+          const together=stance===2||stance===4
+          const inhale=.006*breath+.012*regard
+          if(together){
+            const h=stance===2?.176:.296
+            target.copy(fromBody(.061*s,h+inhale+.009*s,.209))
+            hand.rotation.set(stance===2?-1.75:-2.14,.04*s,-.07*s)
+            pole.set(s*.64,-.86,-.38)
+          }else if(stance&&active){
+            const high=stance===3
+            target.copy(fromBody(s*(high?.107:.134),(high?.304:.121)+inhale,.193))
+            hand.rotation.set(high?-2.61:-1.38,-.61*s,-.14*s)
+            pole.set(s*.87,-.57,-.55)
+          }else{
+            target.copy(fromBody(s*.235,-.052+.008*turn*s,.045+.026*turn*s))
+            hand.rotation.set(-.16-.074*turn*s,.14*s,.059*s)
+          }
+          hand.quaternion.premultiply(m.torso.quaternion)
         }else{
           target.set(s*.214,.798,.056+.021*turn*s)
           hand.rotation.x=-.12

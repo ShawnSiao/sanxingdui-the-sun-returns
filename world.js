@@ -17,7 +17,7 @@ import {gather} from './spectators.js'
 import {makePeople} from './people.js'
 import {treasure} from './treasure.js'
 import {offerings,fallingCowrie} from './offerings.js'
-import {effigy} from './effigy.js'
+import {effigy,woodenBody} from './effigy.js'
 import {kneeling} from './altar.js'
 import {smooth} from './light.js'
 const pi=Math.PI,rand=seeded(9325)
@@ -249,13 +249,24 @@ export function world({scene,M,U}){
   plank(temple,M.timber,0,5.55,-1.97,.48,.14,.31)
   plank(temple,M.timber,-1.98,2.566,1.42,1.12,.33,.94)
   put(temple,kneeling(M),-1.98,2.731,1.42,.52)
-  const figures=[],chief=effigy(M)
-  for(let s of [-1,1]){
-    for(let i=0;i<4;i++)figures.push([s*(1.49+i*1.16),2.71,-6.21,-.151*s])
-    plank(temple,M.red,s*3.22,2.555,-6.21,4.61,.31,.86)
-  }
-  instances(temple,chief,figures)
   const {head,bird,eye,pendant,phoenix}=emblems(M)
+  // Three pairs stand on the main floor. The outer pair stands beyond
+  // the rail on top of the side gallery boards, 617 + 51.5 mm higher.
+  const faces=[]
+  const tiers=[[1.49,0,.151,0],[2.49,0,.245,.11],[3.46,0,.31,-.052],[4.97,.6685,.438,.076]]
+  for(const [i,[x,rise,yaw,turn]] of tiers.entries()){
+    const pair=[],base=2.71+rise
+    for(const s of [-1,1]){
+      pair.push([s*x,base,-6.21,-s*yaw])
+      faces.push([s*x,base,-6.21,-s*(yaw+turn)])
+      put(temple,bird.clone(),s*x,base+1.77,-6.21,-s*(yaw+turn))
+      put(temple,phoenix.clone(),s*x,base-.22,-5.77)
+      if(i===0)plank(temple,M.red,s*2.395,2.555,-6.21,2.91,.31,.86)
+      if(rise)plank(temple,M.red,s*x,2.555+rise,-6.21,1.09,.31,.86)
+    }
+    instances(temple,woodenBody(M,i),pair)
+  }
+  instances(temple,effigy(M),faces)
   for(let s of [-1,1]){
     let x=s*4.65
     plank(temple,M.timber,x,2.04,11.53,.155,4.06,.155)
@@ -263,10 +274,6 @@ export function world({scene,M,U}){
     plank(temple,M.red,x,3.6,11.56,.67,.33,.16)
     put(temple,eye.clone(),x,3.475,11.65)
     put(temple,pendant.clone(),x,3.27,11.64)
-    for(let i=0;i<4;i++){
-      put(temple,bird.clone(),s*(1.49+i*1.16),4.48,-6.21)
-      put(temple,phoenix.clone(),s*(1.49+i*1.16),2.49,-5.77)
-    }
     for(let k=0;k<6;k++){
       town.torches.push([s*(4.2+k*2.45),3.62,9.39,1.95])
       plank(temple,M.timber,s*(4.2+k*2.45),2.97,9.39,.09,1.14,.09)

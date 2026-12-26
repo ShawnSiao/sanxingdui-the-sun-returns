@@ -53,6 +53,31 @@ def foley(a,short):
         t=secs(1.94)
         drum=(np.sin(2*np.pi*(59*t-.46*np.exp(-38*t)))+.46*np.sin(2*np.pi*107*t)*np.exp(-t*3))*np.exp(-t*3.6)
         lay(base+6+dt,(drum+.7*noise(rng,t,170,1880)*np.exp(-t*60))*(.15 if i in [0,3,5] else .081),.23*(-1)**i)
+
+    # Echo the same river wingbeats high in the metal tree. Give the last
+    # wing a short, inharmonic bronze decay instead of a second bird call.
+    def bronze(pos, hz, gain, pan):
+        t=secs(1.61)
+        y=sum(g*np.sin(2*np.pi*hz*r*t)*np.exp(-t*d)
+              for r,g,d in [(1,1,3.8),(1.012,.31,4.3),(2.71,.25,5.9),
+                            (4.328,.17,9.5),(5.74,.081,15.1)])
+        lay(pos,gain*y*(1-np.exp(-t*136))*np.minimum(1,(1.61-t)*19),pan)
+    bronze(1.625 if short else 2.625,182,.036,-.32)
+    bronze(53.84 if short else 83.5,259,.039,.16)
+    wings=np.random.default_rng(389)
+    at=57.42 if short else 93.425
+    for i in range(3):
+        t=secs(.24)
+        flap=noise(wings,t,140,820)+.29*noise(wings,t,1200,4700)
+        lay(at+.367*i+wings.uniform(-.03,.03),(.047-.007*i)*flap*np.sin(np.pi*t/.24)**2,.46-.4*i)
+    bronze(at+.84,728,.029,-.24)
+    # Stagger footfalls at the actual near-side landings.
+    for when,speed in [(45.21,.96),(46.26,1.1),(46.68,.88)]:
+        t=secs(.36)
+        impact=np.sin(2*np.pi*87*speed*t)*np.exp(-31*t)
+        grit=noise(rng,t,410,3900)*np.exp(-18*t)
+        lay(when-(43-29.5 if short else 0),(.092*impact+.051*grit)*(1-np.exp(-350*t)),-.36)
+
 arrival=pcm(root.parent/'sanxingdui-v5'/'arrival.wav')
 temple=pcm(root/'music-36s-4fc6adb2879b.wav')
 # Source in/out, start in film, start in demonstration, transcript.

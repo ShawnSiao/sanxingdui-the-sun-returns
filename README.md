@@ -14,7 +14,7 @@ The 128-second film and the interactive city share the same 3D scene. Press **Ex
 
 | Jump into the scene | What to try |
 | --- | --- |
-| [The bronze figure's hands](https://shawnsiao.github.io/sanxingdui-the-sun-returns/?view=hands) | Try the ivory tusk, switch to empty hands and rotate the camera. Do the two openings line up? |
+| [The bronze figure's hands](https://shawnsiao.github.io/sanxingdui-the-sun-returns/?view=hands) | Choose **Inspect hands**, then switch between **Ivory tusk** and **Empty hands**. Turn to the side. Do the two openings line up? |
 | [The mask](https://shawnsiao.github.io/sanxingdui-the-sun-returns/?view=mask) | Move the slider to compare a freshly cast surface with a weathered patina. |
 | [The tree](https://shawnsiao.github.io/sanxingdui-the-sun-returns/?view=birds) | Count the birds from the branches. Return to the river to see where the story began. |
 | [Dusk](https://shawnsiao.github.io/sanxingdui-the-sun-returns/?view=fire) | Choose **Light the city** and watch the fires spread across the plain. |
@@ -41,7 +41,14 @@ The English narrator is an AI performance of a fictional visitor. Captions are o
 
 - [Production prompt](prompts/) in [English](prompts/README.md#english) and [Chinese](prompts/README.md#中文) covers the timed shots, narration, 3D scene, interactions, export and acceptance tests.
 - [World](world.js), [camera](flight.js) and [player](main.js) connect the scenes. [Field notes](places.js) and [bronze captions](bronzes.json) give the objects their context.
-- [Tests](tests/) sample the caption timeline, river crossings, crowd positions and contacts between bodies and tools. They check selected paths and moments.
+- [Tests](tests/) sample the caption timeline, camera framing, river crossings, crowd positions and contacts between bodies and tools. They check selected paths and moments.
 - [Production scripts](production/) document the separate audio and video finishing process. They require Python, NumPy, SciPy, FFmpeg and additional raw takes, audio stems and rendered footage. Those inputs and the edited demonstration video are excluded. The web build uses the finished mixes and does not require these scripts.
+
+To cut a wordless eight-second preview, export a 1080p MP4 with both text options off and save it as `work/clean-hd.mp4`. The commands below use the included mix of music and ambient sound. If you have the original `field.wav`, use it directly and skip the audio conversion.
+
+```sh
+ffmpeg -i media/field.mp3 -ar 48000 -ac 2 work/field.wav
+python production/edition.py teaser work output
+```
 
 See [credits and usage terms](CREDITS.md) for materials, sound and library acknowledgements.

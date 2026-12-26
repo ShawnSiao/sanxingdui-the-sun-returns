@@ -2,12 +2,23 @@ import {V} from './metal.js'
 import {smooth} from './light.js'
 import {bend,gateX} from './land.js'
 
+// Cut points are also used when leaving the moving camera to explore.
+export const eyeIn=2.625, eyeOut=6, streetIn=44.625, streetOut=46.875
+export const gripIn=81.75, gripCut=83.5
 export function flight(t,wide=false){
   function path(a,b,p,q,m,n,f,g,span,dof=0,ev=1,bow=[0,0,0],roll=0){
     const u=(t-a)/(b-a),r=u*.68+.32*smooth(u)
     const pos=V(...p).lerp(V(...q),r).addScaledVector(V(...bow),Math.sin(Math.PI*r))
     const aim=V(...m).lerp(V(...n),r)
     return {pos,aim,span,fov:f+(g-f)*r,roll:roll*Math.sin(u*3.142),dof,ev}
+  }
+  // In the middle of the first aerial move, look back through the mask.
+  // The flight continues during the insert, so we return closer to the river.
+  if(!wide&&t>=eyeIn&&t<eyeOut){
+    const c=path(eyeIn,eyeOut,[-.986,5.563,-.562],[-.523,5.448,-.106],
+      [-.145,5.582,-1.533],[-.044,5.534,-1.611],24,31,5,.59,1.41,[-.062,.031,.087])
+    c.focus=c.pos.distanceTo(V(-.202,5.59,-1.387))
+    return c
   }
   if(t<10)return path(0,10,[181,173,358],[35,73,114],[-49,23,-121],[-48,7,-106],44,47,348,0,1,[14,4,-18],-.028)
   if(t<18){
@@ -33,6 +44,13 @@ export function flight(t,wide=false){
   if(t<38.5)return path(37,38.5,[83.36,2.25,-243.94],[85.128,1.68,-244.19],[84.754,1.212,-249.31],[85.64,1.046,-249.24],51,47,13,.15,1.03)
   if(t<40.25)return path(38.5,40.25,[83.994,1.299,-247.69],[84.168,1.147,-247.83],[84.82,1.047,-248.56],[84.91,.884,-248.53],50,46,7,.37,1.084)
   if(t<43)return path(40.25,43,[88.12,1.21,-247.89],[87.27,.813,-247.91],[86.81,.931,-249.04],[86.82,.766,-248.793],37,36,6,.334,.89,[.007,-.034,.035])
+  // Let the first three bystanders make room before we pass the next flag.
+  if(!wide&&t>=streetIn&&t<streetOut){
+    const c=path(streetIn,streetOut,[-2.31,1.67,37.26],[-1.96,1.42,34.5],
+      [-3.59,1.19,29.27],[-1.17,1.85,24],37,41,21,.39,1.093,[.037,.038,.05])
+    c.focus=4.13-.47*smooth((t-streetIn)/1.04)+5.76*smooth((t-45.82)/1.055)
+    return c
+  }
   if(t<49){
     const shot=path(43,49,[.73,9.64,67.84],[.13,1.53,25.8],[0,4.83,5.1],[0,6.12,-1],42,54,52,.071,1.04,[-.39,-2.13,0])
     shot.focus=22-13.6*smooth((t-43.3)/2.1)+15*smooth((t-46.23)/2)
@@ -59,6 +77,16 @@ export function flight(t,wide=false){
   if(t<70)return path(66,70,[-.81,3.22,3.11],[-.18,3.94,1.71],[-2.09,3.32,1.46],[-2.1,3.35,1.28],43,42,14,.64,1.29)
   if(t<75)return path(70,75,[4.59,4.37,-5.09],[.53,4.16,-4.82],[3.36,4.23,-6.15],[1.52,4.26,-6.08],32,34,14,.64,1.52)
   if(t<79)return path(75,79,[.19,3.23,-6.95],[-.36,4.21,-2.93],[.12,3.96,4.7],[.11,3.69,5.7],52,52,19,0,1.26)
+  // A matched cut leaves the two fist openings in precisely the same
+  // position with and without the tusk. Use an eased move on either side.
+  if(!wide&&t>=gripIn&&t<86){
+    const left=smooth((gripCut-.16-t)/(gripCut-.16-gripIn))
+    const right=smooth((t-gripCut-.16)/(86-gripCut-.16))
+    const pos=V(3.487+.32*left-.607*right,4.385+.09*left-.056*right,6.83+.12*left+.125*right)
+    const aim=V(2.937-.033*left,4.455+.025*right,5.954)
+    return {pos,aim,span:6,fov:36.5+3.5*left+4.4*right,dof:.49,ev:1.306,
+      emptyHands:t>=gripCut,focus:pos.distanceTo(V(2.995,4.485,5.987))}
+  }
   if(t<86)return path(79,86,[5.02,3.91,7.17],[1.83,4.42,8.41],[2.91,4.36,5.7],[2.49,4.25,5.74],47,49,13,.523,1.18,[.21,.17,.05])
   if(t<88.75)return path(86,88.75,[-1.34,2.768,4.67],[-.87,3.017,5.15],[-.015,2.781,4.41],[.024,2.92,4.377],32,35,11,.51,1.38)
   if(t<93.625){

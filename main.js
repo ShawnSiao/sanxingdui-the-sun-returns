@@ -2,7 +2,7 @@ import {catalogue} from './insights.js'
 import {readMaps} from './finish.js'
 import {studio} from './light.js'
 import {world} from './world.js'
-import {flight} from './flight.js'
+import {flight,eyeIn,eyeOut,gripIn,gripCut} from './flight.js'
 import {encodeFilm} from './export.js'
 import {places,finds} from './places.js'
 import {en,entry,language,tr} from './language.js'
@@ -37,7 +37,7 @@ const visits=[
 // Exact cuts for stepping off the moving camera into a free orbit.
 const route=[0,1,2,3,9,4,5,6,7,8]
 const cuts=[
-  [0,0,0],[6.4,0,1],[10,1,0],[12.5,1,1],[14.32,1,3],[16.4,1,2],[18,2,0],[22,2,1],[25,2,2],[29,2,3],
+  [0,0,0],[eyeIn,6,3],[eyeOut,0,0],[6.4,0,1],[10,1,0],[12.5,1,1],[14.32,1,3],[16.4,1,2],[18,2,0],[22,2,1],[25,2,2],[29,2,3],
   [32,3,2],[33.25,3,1],[35,3,3],[37,9,0],[38.5,9,2],[40.25,9,1],[43,4,0],[49,4,1],[53,4,2],[55,6,0],
   [56,5,1],[61,5,3],[63.5,5,4],[66,5,2],[70,6,1],[75,6,0],[79,6,2],[86,7,0],[88.75,7,1],
   [93.625,7,2],[96,6,3],[102,8,0],[105,8,1],[109,8,2],[116,8,3]
@@ -55,7 +55,7 @@ function resize(){
   lens.resize(Math.round(s*w),Math.round(s*h))
 }
 function front(){
-  const c=flight(3.45)
+  const c=flight(3.45,true)
   c.aim.x-=innerWidth>innerHeight?55:10
   if(innerWidth<innerHeight)c.fov=61
   draw(3.45,c)
@@ -195,8 +195,9 @@ function orbitView(){
   const pos=V().setFromSpherical(orbit).add(base.aim)
   const deck=site===1?-1.03:site===2&&point>=2?3.34:(site===5||site===6||site===7)?2.52:.15
   pos.y=Math.max(deck,pos.y)
-  const view={...base,pos,dof:0,roll:0,visiting:true,weathering:+$('metalTime').value/100,emptyHands:site===6&&point===2&&emptyHands}
+  const view={...base,pos,dof:0,roll:0,visiting:true,weathering:+$('metalTime').value/100,emptyHands:isStanding()&&emptyHands}
   if(innerWidth<innerHeight)view.fov=Math.min(83,base.fov*1.55)
+  else if(base.study&&(innerHeight<=550||innerWidth<1100))view.fov=inspecting?56:84
   draw(site===0?sunClock():tourTime,view)
   mapPins()
 }
@@ -251,13 +252,28 @@ const episodes={
   '5.1':['献贝',56,60.97],'5.0':['献贝',56,60.97],
   '8.1':['行礼',103,108.93],'8.2':['点火',105.42,119.85],'8.3':['点亮全城',105.42,125.3]
 }
+let inspecting=false
+function isStanding(){return site===6&&point===2}
 function replayButton(){
   const btn=$('reenact')
+  if(isStanding()){
+    btn.hidden=false
+    btn.innerHTML=icon('compass')+tr(inspecting?'查看全身':'观察握孔')
+    return
+  }
   btn.hidden=!action
   if(!action)return
   btn.innerHTML=icon(performing?'pause':'play')+tr(performing?'暂停':action[0])
 }
 $('reenact').onclick=async()=>{
+  if(isStanding()){
+    inspecting=!inspecting
+    base=standingView(inspecting)
+    frameOrbit()
+    replayButton()
+    orbitView()
+    return
+  }
   if(performing){pause();return}
   if(!ctx)ctx=new AudioContext({sampleRate:48000})
   performing=true;replayButton()
@@ -278,11 +294,11 @@ $('reenact').onclick=async()=>{
   perform()
 }
 let emptyHands=false,actionPaused=false
-function gesture(v){
+function gesture(v,redraw=true){
   emptyHands=v
   $('holds').setAttribute('aria-pressed',!v)
   $('empty').setAttribute('aria-pressed',v)
-  orbitView()
+  if(redraw)orbitView()
 }
 $('holds').onclick=()=>gesture(false)
 $('empty').onclick=()=>gesture(true)
@@ -301,7 +317,7 @@ function setStudy(){
   actionPaused=false
   replayButton()
   $('metalStudy').hidden=!metal
-  $('gesture').hidden=site!==6||point!==2
+  $('gesture').hidden=!isStanding()
   fieldNotes()
 }
 function fieldNotes(){
@@ -318,18 +334,29 @@ function fieldNotes(){
   $('evidence').textContent=metal?tr('初铸与锈色用来比较不同表面在光下的变化。两种颜色均为艺术推演。'):''
   $('notes').scrollTop=0
 }
+// Allow room for the material and gesture controls above the crown.
+function standingView(close=false){
+  if(close)return {...flight(gripCut),study:true,fov:44}
+  return {pos:V(3.64,4.22,8.18),aim:V(3.08,3.69,5.7),fov:74,span:13,ev:1.18,study:true}
+}
+function frameOrbit(){
+  orbit=new Spherical().setFromVector3(base.pos.clone().sub(base.aim))
+  initial=orbit.clone();radius=orbit.radius
+}
 function select(i,stopAt){
   if(performing)pause()
   point=i;tourTime=stopAt??visits[site][i][1]
-  setStudy();base=flight(tourTime,stopAt===undefined&&point===0)
+  const standing=isStanding()
+  inspecting=standing&&stopAt!==undefined&&stopAt>=gripIn
+  setStudy()
+  base=standing&&stopAt===undefined?standingView():flight(tourTime,stopAt===undefined&&point===0)
+  if(standing)gesture(stopAt===undefined?false:!!base.emptyHands,false)
   if(stopAt===undefined&&point===4){
     if(site===0)base={pos:V(59,1.52,-21),aim:V(61,2.3,-31),fov:45,span:24,ev:1.12}
     if(site===2)base={pos:V(-49,5.2,-253),aim:V(-60,7.54,-261.3),fov:53,span:29,ev:1.17}
   }
   if(stopAt===undefined&&site===1&&point===3){base.pos.set(-137,.09,-126.3);base.aim.set(-124,.35,-128.18);base.fov=47}
-  if(stopAt===undefined&&site===6&&point===2)base.aim.set(2.97,4.26,5.731)
-  orbit=new Spherical().setFromVector3(base.pos.clone().sub(base.aim))
-  initial=orbit.clone();radius=orbit.radius
+  frameOrbit()
   Array.from($('angles').children).forEach((b,j)=>b.setAttribute('aria-current',i===j))
   revealVisit()
   orbitView()

@@ -70,7 +70,9 @@ geography. Use a longer lens and restrained depth of field for faces and objects
 00:00–00:10  The city
 Descend through morning haze over the plain. Follow the river past the rammed-earth
 enclosure. Make the water gate, avenue and distant hall legible in a single view.
-Keep the frame free of title cards during the reveal.
+At 00:02.625, cut to the great mask at an oblique angle. Catch a broken glint on
+one projecting eye as the narrator remembers a face behind glass. At 00:06, return
+to the flight farther along the river. Keep the reveal clear of title cards.
 
 00:10–00:18  The Mamu River
 Drop to boat height. Show the landing, worn steps and a continuous path over the
@@ -90,8 +92,9 @@ work visually understandable.
 
 00:43–00:56  The avenue
 Use the first drumbeat to change the whole street. Six drummers flank the route.
-People nearest the procession turn and step back at different times. Pass between
-woven standards. A bronze bird head and eye plaque mark the approach to the altar in
+At 00:44.625, cut to shoulder height beside the procession. A spectator turns,
+then shifts weight and steps back. Let neighbours respond a beat apart. Carry the
+gust from one standard to the next. At 00:46.875, rejoin the moving procession. A bronze bird head and eye plaque mark the approach to the altar in
 this story.
 
 00:56–01:19  The offering
@@ -101,13 +104,16 @@ figure supporting a vessel, then enter the hall past gilded bronze heads. Keep t
 poured offering and the vessel supported by the figure visually distinct.
 
 01:19–01:26  The hands
-Frame the standing bronze figure against nearby people. Move far enough to reveal
-the differing axes of the two grips. Show a curved ivory tusk as one possible
-interpretation. Leave time to examine the gaps around it.
+Establish the scale of the standing bronze figure beside the people in the hall.
+At 01:21.750, move close enough to see the clearance around a curved ivory tusk.
+Lock the lens and camera for four frames on either side of 01:23.500. On that
+frame, cut to the same hands without the tusk. Keep every knuckle in place.
+Move sideways to reveal the different angles of the openings. Leave both readings
+open to the viewer.
 
 01:26–01:42  The tree and the mask
 Follow the dragon up the bronze tree. Echo the river composition as the nine birds
-come into view. Avoid a literal transformation. Rise past the protruding eyes of the
+come into view. Repeat three wingbeats from the river over the motionless bronze. Rise past the protruding eyes of the
 great mask and clear the roof.
 
 01:42–02:08  The return of light
@@ -168,8 +174,11 @@ views across ten destinations. Allocate them in this order.
 City walls 5, Mamu River 4, Qingguanshan 5, jade workshop 4, bronze foundry 3,
 avenue 3, altar 5, sanctuary 4, sacred tree 3, rooftop 4.
 
-At 01:20, let the viewer remove and restore the tusk without moving the camera. At
-the mask, let them scrub between new bronze and patina. At the tree, let them count
+At 01:20, let the viewer remove and restore the tusk without moving the camera.
+Provide “Inspect hands” and “Full figure” views. Keep the selected surface, hand
+state and time when switching between them. When leaving the film for the close
+view, match the tusk state to the frame. At the mask, let the viewer scrub between
+new bronze and patina. At the tree, let them count
 the birds. From the rooftop, let them trigger the lighting of the city. Give these
 views direct links using ?view=hands, ?view=mask, ?view=birds and ?view=fire.
 Support ?lang=zh. Changing language must preserve the viewpoint and playback time.
@@ -180,9 +189,11 @@ Use a shared renderer for the live camera and a fixed-step export. Export 3840 �
 2160, 1920 × 1080 and 1280 × 720 where supported. Offer independent switches for
 narrative subtitles and object labels. Use WebCodecs in compatible browsers and
 provide an offline FFmpeg path for the master. Package the full 4K film with English
-captions, a 90-second demonstration captured from the working interface, timed
-subtitle files, a self-contained offline HTML, a hosted build and reproducible build
-instructions. Show a preview and download progress while the hosted assets load.
+captions, a 90-second demonstration captured from the working interface, an
+eight-second preview, timed subtitle files, a self-contained offline HTML, a hosted
+build and reproducible build instructions. For the preview, edit 192 frames to
+one drum phrase. Cut from city to eye, crowd, hands, wheel and city lights.
+Remove the tusk on frame 100, counting from zero. Omit speech and captions. Show a preview and download progress while the hosted assets load.
 
 Build and run the project from a clean checkout. Scrub all cuts, test each
 interaction and inspect contact frames at full resolution. Check for floating or
@@ -250,7 +261,9 @@ https://www.sckg.com/uploads/soft/20230728/2-230HQ51110130.pdf
 
 00:00–00:10　古城初现
 从笼罩平原的晨雾中下降，循着河道掠过夯土城垣。让水门、
-长街和远处的大殿同时出现在画面里。完整保留古城第一次显露的过程，避免片头文字遮挡地貌。
+长街和远处的大殿同时出现在画面里。00:02.625 切到纵目面具斜侧方，
+让一道不连续的反光掠过柱状的眼睛，呼应旁白里隔着玻璃看见的那张脸。
+00:06 切回沿河向前的航拍，摄影机已经越过先前的位置。片头留出完整地貌。
 
 00:10–00:18　马牧河
 镜头降至船舷高度。交代河埠、磨损的阶梯和连通两岸的桥面。
@@ -266,8 +279,9 @@ https://www.sckg.com/uploads/soft/20230728/2-230HQ51110130.pdf
 让观众看懂工作顺序。
 
 00:43–00:56　长街
-第一声鼓响改变整条街的节奏。六名鼓手分列两侧，前排观众听到鼓声，陆续转头、后退，
-为行进的队伍让路。摄影机穿过织物旗幡。让铜鸟首与眼形器在这场仪式中标出祭场入口。
+第一声鼓响改变整条街的节奏。六名鼓手分列两侧。00:44.625 切到路旁观众的肩高，
+让近处的人先转头，再移重心，退后一步。邻近几人错开节拍让出道路。
+同一阵风沿街依次吹动旗幡。00:46.875 回到行进的队伍，穿过铜鸟首和眼形器标出的祭场入口。
 
 00:56–01:19　献祭
 让海贝逐枚落入青铜尊，听得见贝壳碰撞铜壁。交代旁边带盖的青铜罍。
@@ -276,12 +290,13 @@ https://www.sckg.com/uploads/soft/20230728/2-230HQ51110130.pdf
 通过构图清楚区分桌面承接海贝的尊与跪坐人像托举的器物。
 
 01:19–01:26　大立人的双手
-让青铜大立人与身旁真人同框。摄影机向侧面移动，展示两个握孔的不同朝向。
-暂时放入一根弯曲象牙，作为一种可能的解释。给观众时间看清象牙和手指之间的空隙。
+让青铜大立人与殿中人物同框，交代尺度。01:21.750 切近景，看清弯曲象牙和手指间的空隙。
+在 01:23.500 前后各锁定四帧机位和焦距，切到同一双空手，保持每个指节的位置。
+随后向侧面移动，展示两个握孔的不同朝向。两种解释都留给观众判断。
 
 01:26–01:42　神树与面具
 沿着铜龙向树冠攀升。九只铜鸟进入视野时，呼应清晨河岸的构图，保留真实的青铜质地，
-避免使用变形特效。随后从青铜纵目面具前仰升，越过屋脊。
+再次响起清晨河边的三声振翅，铜鸟静止不动。随后从青铜纵目面具前仰升，越过屋脊。
 
 01:42–02:08　太阳归城
 透过青铜太阳形器的中心看见落日。火种在人群之间传递，沿白天走过的路径逐处点亮。
@@ -333,7 +348,8 @@ https://www.sckg.com/uploads/soft/20230728/2-230HQ51110130.pdf
 城垣 5 个，马牧河 4 个，青关山 5 个，治玉坊 4 个，铸铜坊 3 个，
 长街 3 个，祭台 5 个，神殿 4 个，神树 3 个，屋顶 4 个。
 
-在 01:20 切入漫游，可以固定机位拿掉或放回象牙。观察纵目面具时，
+在 01:20 切入漫游，可以固定机位拿掉或放回象牙。在「观察握孔」和「查看全身」之间切换时，
+保留铜色、手中物和时间。从正片近景进入漫游时，保持切入时刻的手势。观察纵目面具时，
 可以拖动滑杆比较新铸铜色与锈色。进入树冠后，可以数清九只鸟。登上屋顶，
 可以触发全城燃灯。四处分别支持 ?view=hands、?view=mask、
 ?view=birds 和 ?view=fire 直达。
@@ -347,9 +363,10 @@ https://www.sckg.com/uploads/soft/20230728/2-230HQ51110130.pdf
 允许分别开关旁白字幕和器物注释。兼容浏览器使用 WebCodecs 编码，
 同时提供离线 FFmpeg 母版制作流程。
 
-交付带英文字幕的 4K 正片、从可操作网页实录的 90 秒演示片、带时间码的字幕文件、
+交付带英文字幕的 4K 正片、从可操作网页实录的 90 秒演示片、8 秒预告、带时间码的字幕文件、
 可独立运行的离线 HTML、可部署的网站、源码及复建说明。在线版先呈现预览画面，
-显示真实资源加载进度。
+显示真实资源加载进度。预告共 192 帧，不加旁白和字幕。跟随一段连续鼓点剪辑，
+依次呈现古城、纵目、长街、双手、日轮和火光。从零开始计帧，在第 100 帧移去象牙。
 
 从干净的源码目录复建并运行项目，逐个检查剪辑点和交互操作。按原始分辨率查看手指与器物、
 脚底与地面的接触帧。排查人物悬空或陷地、握持穿模、桥面无法抵达、鸟群突然出现、

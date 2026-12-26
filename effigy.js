@@ -66,13 +66,13 @@ export function casting(){
   return {add,grid,loft,wire,egg,plate,finish}
 }
 
-// Face and flattened cap after restoration photographs of a pit 2 gold-faced
-// head. The V-cut copper neck survives; the clothed wooden body is conjectural.
-export function effigy(M){
-  const {add,grid,loft,wire,egg,plate,finish}=casting()
-  const {gold:G,bronze:B,lip:L,black:K,dark:D,red:R,timber:W,wood:C}=M
-  const {cos,sin,PI,sqrt,abs,max,min}=Math
-  const tau=2*PI
+// Four paired silhouettes for the conjectural carved bodies. Keep the
+// neck sockets level so one bronze head can be instanced on every pair.
+export function woodenBody(M,variant){
+  const {loft,wire,egg,finish}=casting()
+  const {bronze:B,lip:L,dark:D,wood:C}=M
+  const W=[M.timber,M.black,M.red,M.timber][variant]
+  const R=[M.red,M.red,M.black,M.black][variant]
   // Carved beech-coloured wood, fitted feet, worked apron and crossed lapel.
   for(const s of [-1,1]){
     const x=72*s
@@ -94,8 +94,35 @@ export function effigy(M){
     motif([[57,1368,79],[71,1307,135],[25,1224,154],[-49,1148,148],[-137,1063,89]],L,3)
     for(let l=0;l<4;l++){
       const y=260+149*l,d=158-l*9
+      if(variant===1||variant===3){
+        motif([[5,y+4,d],[69,y+62,d-11],[6,y+125,d-6]],R,10)
+        motif([[6,y+26,d+2],[40,y+62,d-1],[6,y+104,d-4]],variant===1?B:L,5)
+        continue
+      }
       motif([[20,y,d],[29,y+83,d-2],[70,y+117,d-9],[99,y+92,d-24],[68,y+50,d-7],[46,y+64,d-3],[61,y+80,d-5]],R,6)
       motif([[28,y+14,d+1],[48,y+33,d],[72,y+25,d-8],[95,y+39,d-18]],L,3)
+    }
+    // Hands are cut from the same piece as their wrists. Raised, lowered,
+    // or half extended, the fingertips remain inside the plinth footprint.
+    const pose=variant===2?(s>0?1:3):variant
+    if(pose){
+      const up=pose===3
+      const arm=up?
+        [[105,1279,0],[202,1255,0],[263,1154,33],[264,1084,99],[204,1128,179],[147,1211,217]]:
+        [[105,1279,0],[194,1246,0],[223,1140,13],[221,1033,38],[211,951,78],[195,869,115]]
+      motif(arm,W,66)
+      motif(arm.slice(4),R,69)
+      const wrist=arm[5],palm=up?[109,1272,239]:[174,799,139]
+      egg(R,[s*wrist[0],wrist[1],wrist[2]],69,69,69,14)
+      const point=(x,y,z)=>[palm[0]+x,palm[1]+(up?y:-y),palm[2]+z]
+      motif([wrist,point(12,-23,-6),palm],C,38)
+      egg(C,[palm[0]*s,palm[1],palm[2]],44,60,29,14,up?.24:-.24,0,-s*.23)
+      for(let j=0;j<4;j++){
+        const x=18*j-26
+        motif([point(x,14,8),point(x-4,54,14),point(x-9,82-4*(j-1)**2,7)],C,10)
+      }
+      motif([point(-23,-16,7),point(-46,14,16),point(-49,36,15)],C,14)
+      continue
     }
     const arm=[[96,1271,0],[184,1249,0],[238,1192,32],[248,1120,66],[234,1040,145],[128,1033+37*s,204]]
     motif(arm,W,69)
@@ -109,6 +136,15 @@ export function effigy(M){
     }
     motif([[88,1061+43*s,235],[52,1079+43*s,244],[13,1078+43*s,251]],C,15)
   }
+  return finish('木身推想')
+}
+
+// Face and flattened cap after photographs of a pit 2 gold-faced head.
+export function effigy(M){
+  const {grid,loft,wire,egg,plate,finish}=casting()
+  const {gold:G,bronze:B,lip:L,black:K,dark:D,red:R}=M
+  const {cos,sin,PI,sqrt,abs,max,min}=Math
+  const tau=2*PI
   // Bronze neck has a short point in front and a deeper one at the back.
   grid(B,96,10,(u,v)=>{
     const a=u*tau,w=57+6*(1-v)+3*v*v

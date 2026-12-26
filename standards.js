@@ -72,17 +72,27 @@ export function standards(scene,M,U){
     const {xyz,uv,idx,wind}=groups[+light],cs=Math.cos(angle),sn=Math.sin(angle)
     const at=(u,v,f=0)=>{
       const dx=(u-.5)*w
-      const dz=w*(.039*Math.sin(u*18+v*1.67+phase)+.014*Math.sin(u*46-v*3.2)+.123*v*v+.083)+f
+      const fold=.039*Math.sin(u*18+v*1.67+phase)+.014*Math.sin(u*46-v*3.2)
+      const dz=w*(fold*(.17+.83*Math.min(1,v*7))+.123*v*v+.119)+f
       return [x+cs*dx+sn*dz,y-h*v-.041*Math.sin(Math.PI*u),z+cs*dz-sn*dx]
     }
-    beam(wood,at(-.073,0,-.072),at(1.073,0,-.072),.085,.085,9)
-    for(let i=0;i<=6;i++)beam(rope,at(i/6,-.011,-.075),at(i/6,.024),.029,.029,6)
+    const rail=(u,dy=0,dz=0)=>[x+cs*(u-.5)*w+sn*dz,y+dy,z-sn*(u-.5)*w+cs*dz]
+    beam(wood,rail(-.073),rail(1.073),.085,.085,9)
+    for(const s of [-1,1]){
+      const crown=z===-249.38?[x+s*.084,y+.183,z-.69]:rail(.5+s*.044,.183)
+      beam(rope,crown,rail(.5+s*.388),.027,.027,6)
+      beam(rope,rail(.5+s*.482),rail(.5+s*.541),.101,.101,8)
+    }
+    for(let i=0;i<=6;i++){
+      const u=i/6
+      for(const s of [-1,1])beam(rope,rail(u+.012*s,.017,.021),at(u,0),.022,.022,6)
+    }
     const base=xyz.length/3,n=30,m=41
     for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
       const u=i/n,v=j/m
       const tail=v**10*(.094*(Math.sin(u*9.425)**2)+.013*Math.cos(i*2+phase)-.041)
       const q=base+i*(m+1)+j
-      xyz.push(...at(u,v+tail));uv.push(u,v);wind.push(v,phase,u)
+      xyz.push(...at(u,v+tail));uv.push(u,v);wind.push(v,phase,u,angle)
       if(i<n&&j<m)idx.push(q,q+1,q+m+1,q+m+1,q+1,q+m+2)
 
     }
@@ -91,7 +101,7 @@ export function standards(scene,M,U){
       const u=i/n,point=base+i*(m+1)+m
       const a=V().fromArray(xyz,point*3),b=a.clone().add(V(.013,0,0)),c=a.clone().add(V(.04,-.052-.19*rnd(),.021))
       xyz.push(...a.toArray(),...b.toArray(),...c.toArray())
-      for(let l=0;l<3;l++){wind.push(1,phase,u);uv.push(.977,.21)}
+      for(let l=0;l<3;l++){wind.push(1,phase,u,angle);uv.push(.977,.21)}
       idx.push(k,k+1,k+2)
     }
   }
@@ -157,7 +167,7 @@ export function standards(scene,M,U){
     const g=new T.BufferGeometry()
     g.setAttribute('position',new T.Float32BufferAttribute(xyz,3))
     g.setAttribute('uv',new T.Float32BufferAttribute(uv,2))
-    g.setAttribute('flutter',new T.Float32BufferAttribute(wind,3))
+    g.setAttribute('flutter',new T.Float32BufferAttribute(wind,4))
     g.setIndex(idx);g.computeVertexNormals()
     const mesh=new T.Mesh(g,cloth[i])
     mesh.customDepthMaterial=new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking,side:T.DoubleSide})
@@ -171,18 +181,31 @@ export function standards(scene,M,U){
             vec3 folds=normalize(cross(dFdx(fabric),dFdy(fabric)));
             normal=normalize(mix(normal,mat3(viewMatrix)*folds,.61));`)
         }
-        shader.vertexShader='uniform float processionTime;attribute vec3 flutter;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
+        shader.vertexShader='uniform float processionTime;attribute vec4 flutter;\n'+shader.vertexShader.replace('#include <begin_vertex>',`
           #include <begin_vertex>
-          float p=flutter.x,t=processionTime*1.81+flutter.y-position.z*.051;
-          float d=sin(t-5.4*p+.31*sin(10.*flutter.z+t))+.31*cos(t*1.61+flutter.z*9.-8.*p);
-          float wave=sin(14.*flutter.z-2.5*p+1.2*t);
-          transformed.x+=p*p*(.33+.27*sin(.68*t))+.095*p*d;
-          transformed.y+=p*(.063*wave+.122*p*p*sin(.64*t+flutter.z));
-          transformed.z+=.056*p*wave;
-          transformed.z+=p*(.278*d+.082*sin(flutter.z*6.+t));
-          transformed.y+=p*p*(.089+.073*d);`)
+          // A common gust sweeps from the south gate towards the drums.
+          // Delay the lower edge relative to the tied header. Use the same
+          // displacement for the shadow pass and the loose fringe.
+          float p=flutter.x,u=flutter.z;
+          float gustTime=processionTime+position.z*.081-position.x*.032-.53*p;
+          float gust=.49+.31*sin(gustTime*2.05)+.2*sin(gustTime*3.56+.67);
+          float t=gustTime*3.03+flutter.y*.61;
+          float tail=p*p;
+          float wave=sin(t-3.27*p+.67*sin(8.*u+t*.63));
+          float curl=sin(13.1*u+3.27*p-t*1.31);
+          float billow=sin(3.14159*u)*(.38+.62*gust);
+          vec2 normalAxis=vec2(sin(flutter.w),cos(flutter.w));
+          vec2 wind=vec2(1.,.41)*tail*(.17+.32*gust);
+          wind.x+=p*(.087*wave+.038*curl);
+          wind.y+=p*(.214*wave+.057*curl+.144*billow);
+          // Keep the cloth on the windward side of the timber.
+          float pole=1.-smoothstep(.087,.311,abs(u-.5));
+          wind+=normalAxis*pole*max(0.,-dot(normalAxis,wind)-.07*tail);
+          transformed.xz+=wind;
+          transformed.y+=.16*dot(wind,wind)+tail*(.065*gust+.059*curl)+.027*p*wave;`)
       }
     }
+    g.computeBoundingSphere();g.boundingSphere.radius+=.94
     mesh.castShadow=mesh.receiveShadow=true;mesh.name='Cloth standards';scene.add(mesh)
   }
 }

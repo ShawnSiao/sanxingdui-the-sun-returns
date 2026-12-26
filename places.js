@@ -82,11 +82,11 @@ export const places = [
     en:{
       name:"Sanctuary",
       fact:"Including its base, the standing bronze figure from Pit 2 is 2.62 metres tall. One hand rises above the other. Both have hollow grips. Whether the figure held anything at all remains open to debate.",
-      story:"In the film the figure holds an ivory tusk, a mask hangs from a beam and gold-faced heads stand on wooden bodies. Other arrangements are possible.",
+      story:"The figure first appears with an ivory tusk. A mask hangs from a beam and gold-faced heads stand on wooden bodies. Each placement is conjectural.",
       source:"Inside the Museum · Sanxingdui"
     },
     fact: '二号坑出土的青铜大立人连底座通高2.62米。两手一高一低，掌心都留着空隙。手里是否曾握着东西，仍有争议。',
-    story: '影片让大立人握住一根象牙，把纵目面具悬在梁上，又给戴金面罩的铜头像接上木身。三处细节都有别的可能。',
+    story: '影片中，大立人最初握着象牙，纵目面具悬在梁上，戴金面罩的铜头像接上木身。这些布置都属于推想。',
     href: 'https://m.ccdi.gov.cn/content/d0/4d/3539.html',
     source: '《走进博物馆》三星堆博物馆',
   },
@@ -198,11 +198,11 @@ export const finds={
     en:{
       name:"Did the figure hold anything?",
       fact:"The openings in the two fists point in different directions. Some scholars propose a curved tusk. Others point to similar gestures on other figures and suggest the hands may have been empty.",
-      story:"The film uses the tusk interpretation. Choose “Empty hands” and turn to the side to compare the angles of the two fists.",
+      story:"The tusk disappears while the camera stays still. Choose “Inspect hands” for a closer look. Switch between “Ivory tusk” and “Empty hands”, then turn the figure to compare the two openings.",
       source:"Sichuan Daily · The standing figure"
     },
     fact:'两手一高一低，手孔的轴线有夹角。有人推测手里握着弯曲的象牙。也有研究者留意到其他人像的相似手势，猜想空手也能行礼。',
-    story:'影片采用持象牙的解释。切换到「空手」，把视角转到人像侧面，看一看两个拳心朝向哪里。',
+    story:'影片在同一机位移去象牙。点「观察握孔」看近景，切换「持象牙」和「空手」，再转到侧面，比较两个拳心的朝向。',
     href:'https://sc.people.com.cn/n2/2021/0322/c345458-34633063.html',source:'《四川日报》青铜立人手里究竟拿着什么'
   },
   '6.3':{

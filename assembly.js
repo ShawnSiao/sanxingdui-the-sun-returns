@@ -1,12 +1,11 @@
 import * as T from 'three'
 import {resident} from './resident.js'
-import {roles} from './spectators.js'
+import {roles,accents,streetCue} from './spectators.js'
 
 const {PI,min,max,sin,cos,atan2,hypot}=Math
 const rise=(x,a,b)=>{const t=max(0,min(1,(x-a)/(b-a)));return t*t*(3-2*t)}
 // The front skins face south. The score calls for three accented strikes,
 // with four single responses. Left and right lead on alternate beats.
-const accents=[[43.02,0],[43.79,-1],[44.24,1],[45.40,0],[46.16,1],[47.74,0],[48.46,-1]]
 function beat(t,side,lead){
   let arc=-.53
   for(const [time,hand] of accents){
@@ -220,8 +219,10 @@ export function neighbours(root,cohorts,U){
           feet.setXYZW(i,0,0,0,0)
           continue
         }
+        const route=z>13&&z<68&&Math.abs(x)<21
+        const cue=route?(p.cue??=streetCue(x,z,a,seed,stride)):null
         if(stride){
-          const u=(t-42.21-z*.024-seed*.71)/(1.194+seed*.35)
+          const u=(t-cue.start)/cue.duration
           backstep(u,stride,walk)
           if(seed<.5){
             soles.setXYZW(p.n,walk[1],walk[0],walk[3],walk[2])
@@ -232,25 +233,43 @@ export function neighbours(root,cohorts,U){
           }
         }else feet.setXYZW(i,0,0,0,0)
         const kneel=index===18||index===19||index===21
-        const quay=z< -81&&z> -155,route=z>13&&z<68&&Math.abs(x)<14
+        const quay=z< -81&&z> -155
         const breath=sin(t*(1.39+seed*.69)+tone*2.19)
         const sway=sin(t*(.58+.29*seed)+tone),blink=sin(.84*t+tone*1.965)
         const delay=flat*.023+seed*1.53
         const response=rise(t,104.5+delay,106.36+delay)*(1-rise(t,112.42+delay,116.08+delay))
         const bow=response*(quay?.193:kneel?.794:flat<69?.428+.286*seed:.223+.152*seed)
-        const march=route?rise(t,41.89+seed,43.67+seed)*(1-rise(t,52,56)):0
-        const retreat=stride?walk[2]-walk[3]:0
+        const street=route&&t>41&&t<56
+        const march=street?rise(t,41,42.86)*(1-rise(t,52,56)):0
+        const retreat=stride?cue.hand*(walk[2]-walk[3]):0
         const wake=quay?rise(t,12+seed,15+seed)*(1-rise(t,18.7,20)):0
-        const glance=march?atan2(-x,74.6-t-z)-a:wake?atan2(-130-x,-129-z)-a:0
-        const follow=max(-.93,min(.93,atan2(sin(glance),cos(glance))))*(march+wake)
+        const glance=march?atan2(-x,74.6-t+cue.offset-z)-a:wake?atan2(-130-x,-129-z)-a:0
+        let follow=max(-.93,min(.93,atan2(sin(glance),cos(glance))))*(march+wake)
+        let turn=follow,dip=0,brace=0,inhale=0
+        if(street){
+          // The head leads the shoulders. Hold the look briefly, then
+          // pick out one marcher. A second accent catches the rear rows.
+          const ago=t-cue.listen,step=t-cue.start,echo=t-cue.answer
+          const head=rise(ago,0,.28),chest=rise(ago,.129,.547)
+          const release=rise(step,-.061,.582),settle=rise(step,.112,.826)
+          const second=rise(echo,0,.18)*(1-rise(echo,.22,.694))
+          const level=march*cue.attention
+          const wait=cue.waiting*.72,change=cue.drummer-wait
+          turn=level*(wait+change*chest)*(1-settle)+follow*settle*cue.attention
+          follow=level*((wait+change*head)*(1-release)+second*.197*cue.drummer)+follow*release*cue.attention
+          const ready=head*(1-release)
+          dip=level*(.098*ready+.046*second)
+          brace=level*(stride?.091:.032)*chest*(1-rise(step,.108,.56))
+          inhale=level*(.006*ready-.004*second)
+        }
         const pause=rise(sin(t*(.59+seed*.161)+tone*.79),-.416,.73)
-        const look=.326*(pause-.5)+.154*sway+follow*.68+.083*sin(t*1.54+tone)
-        const nod=.049+.082*blink-.076*march-.12*wake+.128*response+.041*sway
+        const look=(.326*(pause-.5)+.154*sway+.083*sin(t*1.54+tone))*(1-.61*march)+follow*.709
+        const nod=.049+.082*blink-.027*march-.12*wake+.128*response+.041*sway-dip
         const back=index===14?.202:index===1?.094:kneel?.119:index===8?-.037:.024
-        gaze.setXYZW(i,look,nod,back+.025*breath+.016*sway+bow,
-          follow*.31+retreat*1.41+.071*sway+.128*(pause-.5))
-        const gesture=.42*breath+.33*blink+.82*(pause-.5)+.32*march
-        action.setXYZW(i,gesture,.005*breath,.013*sin(1.97*t-z*.049+tone),.015*sway+retreat*.207)
+        gaze.setXYZW(i,look,nod,back+.025*breath+.016*sway+bow+brace,
+          turn*.31+retreat*1.17+.071*sway+.128*(pause-.5))
+        const gesture=.42*breath+.33*blink+.82*(pause-.5)+.22*march+dip*3.14
+        action.setXYZW(i,gesture,.005*breath+inhale,.013*sin(1.97*t-z*.049+tone),.015*sway+retreat*.31)
       }
       for(const {mesh,data} of [distant,low,high]){
         mesh.visible=mesh.count>0

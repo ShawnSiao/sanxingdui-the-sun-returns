@@ -13,6 +13,32 @@ const river=[0,1,2,3,5,8,9,10,12,13,14,15,22,23]
 const prayer=[18,19,21]
 const {PI,abs,sin,cos,atan2}=Math
 
+// Strike times in the score. A pair marks either an accented double strike
+// or the hand answering from the opposite side of the avenue.
+export const accents=[[43.02,0],[43.79,-1],[44.24,1],[45.40,0],[46.16,1],[47.74,0],[48.46,-1]]
+const bearing=a=>Math.max(-1.14,Math.min(1.14,atan2(sin(a),cos(a))))
+
+// A family notices the drummers, looks for the approaching procession,
+// then makes room. Time the rows from the actual beat map. This is a
+// reaction to the neighbours in front, not a sound travelling at walking speed.
+export function streetCue(x,z,a,seed,stride){
+  const side=Math.sign(x),row=Math.abs(x)
+  const shift=.48*sin(z*1.41+side)+.39*side
+  const edge=z+shift
+  const beat=edge>45?0:edge>38?1:edge>33?2:edge>27?3:4
+  const later=Math.max(0,row-5)
+  const listen=accents[beat][0]+.091+.257*seed+.037*later
+  const pause=.317+.174*seed+.089*cos(z*2.314)
+  const start=listen+pause
+  const duration=1.077+.266*seed+.118*abs(sin(x*2.53))
+  const drummer=bearing(atan2(-side*8.76-x,15.3-z)-a)
+  const waiting=bearing(atan2(-x,Math.max(z+1.5,78.11-listen)-z)-a)
+  const attention=stride?1:row<9?.78+.19*seed:.44+.41*seed
+  return {listen,start,duration,drummer,waiting,attention,
+    hand:seed<.5?-1:1,offset:.62+4.29*seed,
+    answer:accents[beat+2][0]+.135+seed*.221+.009*later}
+}
+
 // Seats and standing room are measured in world space. A family turns
 // towards its neighbour, a visitor at the front keeps the route in sight.
 // Reserve the *whole* swept path of a spectator taking a step back.

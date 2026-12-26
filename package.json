@@ -2,7 +2,7 @@
   "name": "sanxingdui-the-sun-returns",
   "private": true,
   "scripts": {
-    "test": "node tests/check-titles.cjs && node tests/check-river.cjs && node tests/check-stage.mjs && node tests/check-motion.mjs",
+    "test": "node tests/check-titles.cjs && node tests/check-flight.mjs && node tests/check-river.cjs && node tests/check-stage.mjs && node tests/check-motion.mjs",
     "build": "node build.mjs",
     "pages": "npm run build && node site.mjs"
   },

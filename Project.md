@@ -12,10 +12,13 @@ I count nine birds in the branches. I’ve been counting them since the river.
 
 The film runs for 128 seconds. The 90-second demonstration also shows a visitor flying over the city, changing the finish on a mask, trying two interpretations of the standing figure and lighting the city at dusk. The English voice is an AI performance of a fictional visitor. The people, buildings and procession are animated in the same 3D world that visitors explore in the browser.
 
+- At 00:02.625, the eyes of a bronze mask interrupt the aerial descent. Look for the whole mask when the visitor reaches the sanctuary.
 - At 00:35, follow the jade worker’s eyes down towards the stone.
 - At 00:43, look past the people walking up the middle of the avenue. Six drummers play from the sides as the crowd makes room.
 - At 00:56, follow the shells into the wide mouth of the zun. Look for the covered lei beside it in the next shot.
 - At 01:03.5, watch the bearer blink and lift his gaze past the jade.
+- At 01:23.5, the tusk disappears. Both fists stay in exactly the same place. Pause, choose **Explore** and turn the camera to see why the grip is a puzzle.
+- At 01:33, listen for the wingbeats from the river while the bronze birds remain still.
 - At 01:36, look up at the mask. When the camera clears the roof, the last sunlight passes through the centre of a bronze wheel.
 
 ## Reading the bronzes
