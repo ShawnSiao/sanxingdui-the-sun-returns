@@ -33,7 +33,7 @@ npm test
 npm run pages
 ```
 
-Open `dist/Sanxingdui.html` in a desktop browser with WebGL 2 and graphics acceleration. The standalone film works offline. External references need a connection. The first load includes about 34 MB of embedded assets. The [Pages workflow](.github/workflows/pages.yml) runs the tests and publishes `_site/` on pushes to `main`. Use `npm run build` for the standalone file alone.
+Open `dist/Sanxingdui.html` in a desktop browser with WebGL 2 and graphics acceleration. The standalone film works offline. External references need a connection. The standalone HTML is about 34 MB. The hosted version shows a preview while seven data files load in parallel. Shared links reuse the same assets. The [Pages workflow](.github/workflows/pages.yml) runs the tests and publishes `_site/` on pushes to `main`. Use `npm run build` for the standalone file alone.
 
 The English narrator is an AI performance of a fictional visitor. Captions are on by default. **Export** renders the film in a compatible browser using WebCodecs. You can include the dialogue and object labels separately, or turn both off. Codec and resolution support depend on the device.
 
