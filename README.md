@@ -1,6 +1,6 @@
 # Sanxingdui · The Sun Returns
 
-[**Watch the film and explore the city**](https://shawnsiao.github.io/sanxingdui-the-sun-returns/) · [中文漫游](https://shawnsiao.github.io/sanxingdui-the-sun-returns/?lang=zh) · [Creative prompts](prompts/) · [Archaeology and film notes](Project.md)
+[**Watch the film and explore the city**](https://shawnsiao.github.io/sanxingdui-the-sun-returns/) · [中文漫游](https://shawnsiao.github.io/sanxingdui-the-sun-returns/?lang=zh) · [Production prompt · EN / 中文](prompts/) · [Archaeology and film notes](Project.md)
 
 What could a bronze mask see before it stood behind glass?
 
@@ -39,7 +39,7 @@ The English narrator is an AI performance of a fictional visitor. Captions are o
 
 ## Inside the project
 
-- [Director's prompts](prompts/) include the original Chinese requests, later revisions and an English working brief.
+- [Production prompt](prompts/) in [English](prompts/README.md#english) and [Chinese](prompts/README.md#中文) covers the timed shots, narration, 3D scene, interactions, export and acceptance tests.
 - [World](world.js), [camera](flight.js) and [player](main.js) connect the scenes. [Field notes](places.js) and [bronze captions](bronzes.json) give the objects their context.
 - [Tests](tests/) sample the caption timeline, river crossings, crowd positions and contacts between bodies and tools. They check selected paths and moments.
 - [Production scripts](production/) document the separate audio and video finishing process. They require Python, NumPy, SciPy, FFmpeg and additional raw takes, audio stems and rendered footage. Those inputs and the edited demonstration video are excluded. The web build uses the finished mixes and does not require these scripts.
